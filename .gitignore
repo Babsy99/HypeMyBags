@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+web/dist/
+target/
+
+# Environment (secrets)
+.env
+.env.local
+web/.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Misc
+.firecrawl/
+*.log
+
+# Claude Code local artifacts
+.claude/settings.local.json
+.claude/plans/
+.claude/projects/
+.playwright-mcp/

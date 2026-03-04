@@ -1,0 +1,38 @@
+[package]
+name        = "server"
+version     = "0.1.0"
+edition     = "2021"
+description = "Axum REST server — risk engine + market data + alerts."
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+risk_engine     = { path = "../risk_engine" }
+hype_client     = { path = "../hype_client" }
+position_model     = { path = "../../position_model" }
+position_evaluator = { path = "../../position_evaluator" }
+position_scenarios = { path = "../../position_scenarios" }
+
+axum         = { version = "0.7", features = ["json"] }
+tower-http   = { version = "0.5", features = ["cors", "trace", "request-id", "util", "fs"] }
+
+rust_decimal = { workspace = true }
+serde        = { workspace = true }
+serde_json   = { workspace = true }
+tokio        = { workspace = true }
+tracing      = { workspace = true }
+tracing-subscriber = { workspace = true }
+reqwest      = { workspace = true }
+thiserror    = { workspace = true }
+uuid              = { workspace = true }
+arc-swap          = { workspace = true }
+dashmap           = { workspace = true }
+tokio-tungstenite = { workspace = true }
+futures-util      = { workspace = true }
+rand              = { workspace = true, optional = true }
+sysinfo           = { workspace = true, optional = true }
+
+[features]
+soak = ["dep:rand", "dep:sysinfo"]

@@ -1,0 +1,29 @@
+{
+  "id": "risk_vector_001",
+  "description": "BTC LONG golden vector. entry=$110k stop=$109k risk=$500 fee=3.5bps slip=1bp 10x leverage. Derived from docs/DERIVED/risk_math.md Section 2 + Section 9.",
+  "inputs": {
+    "equity_usdc":       "100000",
+    "risk_budget_usdc":  "500",
+    "entry_px":          "110000",
+    "stop_px":           "109000",
+    "direction":         "LONG",
+    "fee_bps":           "35",
+    "slippage_bps":      "10",
+    "leverage":          10,
+    "sz_decimals":       5
+  },
+  "expected": {
+    "units":                   "0.47641",
+    "notional_usdc":           "52405.1",
+    "margin_required_est":     "5240.51",
+    "stop_distance":           "1000",
+    "tp_1r":                   "111000",
+    "tp_2r":                   "112000",
+    "tp_3r":                   "113000",
+    "breakeven_price":         "110099",
+    "liquidation_price_est":   "100100",
+    "liquidation_buffer_pct":  "8.0909",
+    "warnings":                [],
+    "assumptions":             []
+  }
+}

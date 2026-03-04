@@ -1,0 +1,33 @@
+[workspace]
+members = [
+    "crates/risk_engine",
+    "crates/hype_client",
+    "crates/server",
+    "position_model",
+    "position_evaluator",
+    "position_scenarios",
+]
+resolver = "2"
+
+# ── Versioning discipline ───────────────────────────────────────────────────
+# All crates are versioned at 0.1.0.
+# Numeric output changes in risk_engine require a version bump.
+# See docs/ENGINE_INVARIANTS.md for the full determinism contract.
+
+# ── Shared dependency versions ───────────────────────────────────────────────
+[workspace.dependencies]
+rust_decimal       = { version = "1",    features = ["serde-str"] }
+serde              = { version = "1",    features = ["derive"] }
+serde_json         = "1"
+tokio              = { version = "1",    features = ["full"] }
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror          = "1"
+reqwest            = { version = "0.12", features = ["json"] }
+uuid               = { version = "1", features = ["v4"] }
+rand               = "0.8"
+sysinfo            = "0.30"
+arc-swap           = "1.7"
+dashmap            = "6"
+tokio-tungstenite  = { version = "0.24", features = ["native-tls"] }
+futures-util       = "0.3"

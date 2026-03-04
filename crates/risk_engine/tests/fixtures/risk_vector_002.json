@@ -1,0 +1,29 @@
+{
+  "id": "risk_vector_002",
+  "description": "BTC SHORT golden vector (hand-computed). entry=$110k stop=$111k risk=$500 fee=3.5bps slip=1bp 10x leverage. Symmetric with vector 001: same magnitudes, opposite direction. §2.1: stop_dist=111000-110000=1000. §2.2: cost=110000×45/100000=49.5. §2.3: units=500/1049.5=0.47641734→floor=0.47641. §2.4: notional=0.47641×110000=52405.1. §2.5: margin=52405.1/10=5240.51. §3: tp_1r=109000,tp_2r=108000,tp_3r=107000. §4: be_move=110000×90/100000=99→109901. §5: liq_px=110000×1.09=119900, buf=(119900-111000)/110000×100=8.0909.",
+  "inputs": {
+    "equity_usdc":       "100000",
+    "risk_budget_usdc":  "500",
+    "entry_px":          "110000",
+    "stop_px":           "111000",
+    "direction":         "SHORT",
+    "fee_bps":           "35",
+    "slippage_bps":      "10",
+    "leverage":          10,
+    "sz_decimals":       5
+  },
+  "expected": {
+    "units":                   "0.47641",
+    "notional_usdc":           "52405.1",
+    "margin_required_est":     "5240.51",
+    "stop_distance":           "1000",
+    "tp_1r":                   "109000",
+    "tp_2r":                   "108000",
+    "tp_3r":                   "107000",
+    "breakeven_price":         "109901",
+    "liquidation_price_est":   "119900",
+    "liquidation_buffer_pct":  "8.0909",
+    "warnings":                [],
+    "assumptions":             []
+  }
+}

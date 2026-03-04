@@ -1,0 +1,29 @@
+{
+  "id": "risk_vector_003",
+  "description": "BTC LONG high-leverage edge case (hand-computed). entry=$110k stop=$109.8k risk=$500 fee=3.5bps slip=1bp 40x leverage. §2.1: stop_dist=200. §2.2: cost=110000×45/100000=49.5. §2.3: denom=249.5, units=500/249.5=2.004008016→floor=2.00400. §2.4: notional=2.00400×110000=220440. §2.5: margin=220440/40=5511. §3: tp_1r=110200,tp_2r=110400,tp_3r=110600. §4: be_move=99→110099. §5: imf=1/40=0.025, mmf=1/100=0.01, liq=110000×0.985=108350, buf=(109800-108350)/110000×100=1.3182. Warnings: LARGE POSITION (220.4% of equity), HIGH LEVERAGE (40x>20x).",
+  "inputs": {
+    "equity_usdc":       "100000",
+    "risk_budget_usdc":  "500",
+    "entry_px":          "110000",
+    "stop_px":           "109800",
+    "direction":         "LONG",
+    "fee_bps":           "35",
+    "slippage_bps":      "10",
+    "leverage":          40,
+    "sz_decimals":       5
+  },
+  "expected": {
+    "units":                   "2.00400",
+    "notional_usdc":           "220440",
+    "margin_required_est":     "5511",
+    "stop_distance":           "200",
+    "tp_1r":                   "110200",
+    "tp_2r":                   "110400",
+    "tp_3r":                   "110600",
+    "breakeven_price":         "110099",
+    "liquidation_price_est":   "108350",
+    "liquidation_buffer_pct":  "1.3182",
+    "warnings":                [],
+    "assumptions":             []
+  }
+}
